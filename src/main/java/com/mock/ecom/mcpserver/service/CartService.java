@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.util.Objects;
 import java.util.UUID;
 
 @Service
@@ -46,9 +47,11 @@ public class CartService {
     }
 
     private void recalculateCart(Cart cart) {
-        BigDecimal total = cartItemRepository.findByCart(cart).stream()
-            .map(CartItem::getTotalPrice).filter(p -> p != null)
-            .reduce(BigDecimal.ZERO, BigDecimal::add);
+        BigDecimal total = cartItemRepository.findByCart(cart)
+                .stream()
+                .map(CartItem::getTotalPrice)
+                .filter(Objects::nonNull)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
         cart.setTotalAmount(total);
         cartRepository.save(cart);
     }

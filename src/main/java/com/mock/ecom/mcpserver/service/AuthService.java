@@ -57,8 +57,9 @@ public class AuthService {
     }
 
     private String generateName(String phone) {
-        String[] names = {"Rahul","Priya","Amit","Neha","Vijay","Sunita","Ravi","Anjali","Suresh","Kavita"};
-        return names[Math.abs(phone.hashCode()) % names.length] + " " +
-               new String[]{"Sharma","Patel","Singh","Kumar","Gupta","Yadav","Mehta","Shah","Joshi","Nair"}[Math.abs(phone.hashCode() / 7) % 10];
+        String[] surnames = {"王","李","张","刘","陈","杨","赵","黄","周","吴"};
+        String[] givenNames = {"伟","芳","娜","敏","静","磊","洋","勇","艳","杰"};
+        return surnames[Math.abs(phone.hashCode()) % surnames.length]
+             + givenNames[Math.abs(phone.hashCode() / 7) % givenNames.length];
     }
 }

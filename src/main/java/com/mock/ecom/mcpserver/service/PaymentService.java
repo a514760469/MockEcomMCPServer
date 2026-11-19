@@ -79,10 +79,10 @@ public class PaymentService {
         Shipment shipment = shipmentRepository.save(Shipment.builder()
             .order(order)
             .trackingNumber("TRK" + System.currentTimeMillis())
-            .carrierName(pickCarrier(addr != null ? addr.getPincode() : "400001"))
+            .carrierName(pickCarrier(addr != null ? addr.getPincode() : "100000"))
             .status(Shipment.ShipmentStatus.PENDING)
-            .estimatedDeliveryDate(estimateDelivery(addr != null ? addr.getPincode() : "400001"))
-            .deliveryPincode(addr != null ? addr.getPincode() : "400001")
+            .estimatedDeliveryDate(estimateDelivery(addr != null ? addr.getPincode() : "100000"))
+            .deliveryPincode(addr != null ? addr.getPincode() : "100000")
             .build());
         for (CartItem ci : cartItems) {
             orderItemRepository.save(OrderItem.builder()
@@ -95,14 +95,15 @@ public class PaymentService {
     }
 
     private String pickCarrier(String pincode) {
-        String[] carriers = {"Delhivery","BlueDart","DTDC","Ekart","Amazon Logistics"};
+        String[] carriers = {"顺丰速运","京东物流","中通快递","圆通速递","韵达快递","邮政EMS"};
         return carriers[Math.abs(pincode.hashCode()) % carriers.length];
     }
 
     private LocalDate estimateDelivery(String pincode) {
-        Set<String> metro = Set.of("110","400","560","600","700","500");
+        Set<String> metro = Set.of("100","200","510","518","310","610","430","210","300","400");
+        Set<String> tier2 = Set.of("710","410","450","250","266","116","350","361","530","650","230","330","110","130","150","050","030","010","730","810","750","830","850","570","550");
         String prefix = pincode.length() >= 3 ? pincode.substring(0, 3) : "999";
-        int days = metro.contains(prefix) ? 2 : pincode.startsWith("5") || pincode.startsWith("3") ? 4 : 6;
+        int days = metro.contains(prefix) ? 2 : tier2.contains(prefix) ? 4 : 6;
         return LocalDate.now().plusDays(days);
     }
 }

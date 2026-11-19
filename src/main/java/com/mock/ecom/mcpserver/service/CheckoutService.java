@@ -43,7 +43,7 @@ public class CheckoutService {
     private BigDecimal calculateDelivery(String pincode, BigDecimal orderTotal) {
         if (orderTotal.compareTo(BigDecimal.valueOf(499)) >= 0) return BigDecimal.ZERO;
         String prefix = pincode != null && pincode.length() >= 3 ? pincode.substring(0, 3) : "999";
-        Set<String> metro = Set.of("110", "400", "560", "600", "700", "500");
+        Set<String> metro = Set.of("100", "200", "510", "518", "310", "610", "430", "210", "300", "400");
         return metro.contains(prefix) ? BigDecimal.valueOf(29) : BigDecimal.valueOf(49);
     }
 }

@@ -29,63 +29,63 @@ public class MockDataGeneratorService {
     private static final Map<String, List<String[]>> CATEGORY_ATTRIBUTES = new HashMap<>();
 
     static {
-        CATEGORY_KEYWORDS.put("GROCERY", new String[]{"rice","dal","flour","atta","oil","ghee","sugar","salt","tea","coffee","biscuit","bread","milk","paneer","butter","spice","masala","pickle","sauce","noodle","pasta","cereal","oats","honey","jam","pulses","lentil","wheat","basmati","mustard","coconut"});
-        CATEGORY_KEYWORDS.put("ELECTRONICS", new String[]{"phone","mobile","laptop","computer","tablet","tv","television","camera","headphone","earphone","speaker","bluetooth","charger","router","keyboard","mouse","monitor","printer","watch","smartwatch","refrigerator","fridge","washing","microwave","ac","fan","iron","gaming","ssd","pendrive"});
-        CATEGORY_KEYWORDS.put("FASHION", new String[]{"shirt","tshirt","trouser","pant","jeans","dress","saree","kurta","lehenga","suit","blazer","jacket","coat","shoes","sandal","slipper","boot","socks","underwear","bra","belt","wallet","bag","purse","handbag","backpack","cap","hat","scarf","dupatta","legging","shorts","skirt","kurti","ethnic","sneaker"});
-        CATEGORY_KEYWORDS.put("BEAUTY", new String[]{"cream","lotion","moisturizer","sunscreen","serum","toner","facewash","shampoo","conditioner","hairoil","lipstick","foundation","concealer","mascara","eyeliner","kajal","blush","perfume","deodorant","bodywash","soap","facemask","scrub","nailpolish","makeup","skincare","haircare"});
-        CATEGORY_KEYWORDS.put("HOME", new String[]{"pillow","bedsheet","blanket","curtain","carpet","mat","towel","container","bottle","plate","bowl","pan","pot","cooker","mixer","grinder","lamp","bulb","sofa","chair","table","shelf","rack","mirror","clock","vase","storage","organizer","cleaning","mop"});
+        CATEGORY_KEYWORDS.put("GROCERY", new String[]{"rice","dal","flour","atta","oil","ghee","sugar","salt","tea","coffee","biscuit","bread","milk","paneer","butter","spice","masala","pickle","sauce","noodle","pasta","cereal","oats","honey","jam","pulses","lentil","wheat","basmati","mustard","coconut","大米","面粉","食用油","白糖","食盐","茶叶","咖啡","饼干","面包","牛奶","黄油","香料","酱料","面条","麦片","燕麦","蜂蜜","坚果","零食","粮油","调味","酸奶","奶粉"});
+        CATEGORY_KEYWORDS.put("ELECTRONICS", new String[]{"phone","mobile","laptop","computer","tablet","tv","television","camera","headphone","earphone","speaker","bluetooth","charger","router","keyboard","mouse","monitor","printer","watch","smartwatch","refrigerator","fridge","washing","microwave","ac","fan","iron","gaming","ssd","pendrive","手机","电脑","笔记本","平板","电视","相机","耳机","音箱","蓝牙","充电器","路由器","键盘","鼠标","显示器","打印机","手表","手环","冰箱","洗衣机","微波炉","空调","风扇","游戏","固态","硬盘","手机壳"});
+        CATEGORY_KEYWORDS.put("FASHION", new String[]{"shirt","tshirt","trouser","pant","jeans","dress","saree","kurta","lehenga","suit","blazer","jacket","coat","shoes","sandal","slipper","boot","socks","underwear","bra","belt","wallet","bag","purse","handbag","backpack","cap","hat","scarf","dupatta","legging","shorts","skirt","kurti","ethnic","sneaker","衬衫","T恤","裤子","牛仔裤","连衣裙","西装","外套","夹克","大衣","运动鞋","凉鞋","拖鞋","靴子","袜子","内衣","皮带","钱包","背包","帽子","围巾","打底裤","短裤","半身裙","卫衣","女装","男装"});
+        CATEGORY_KEYWORDS.put("BEAUTY", new String[]{"cream","lotion","moisturizer","sunscreen","serum","toner","facewash","shampoo","conditioner","hairoil","lipstick","foundation","concealer","mascara","eyeliner","kajal","blush","perfume","deodorant","bodywash","soap","facemask","scrub","nailpolish","makeup","skincare","haircare","面霜","乳液","保湿","防晒","精华","爽肤水","洗面奶","洗发水","护发素","护发精油","口红","粉底","遮瑕","睫毛膏","眼线","腮红","香水","沐浴露","香皂","面膜","磨砂","指甲油","化妆","护肤","护发"});
+        CATEGORY_KEYWORDS.put("HOME", new String[]{"pillow","bedsheet","blanket","curtain","carpet","mat","towel","container","bottle","plate","bowl","pan","pot","cooker","mixer","grinder","lamp","bulb","sofa","chair","table","shelf","rack","mirror","clock","vase","storage","organizer","cleaning","mop","枕头","床单","被子","窗帘","地毯","毛巾","收纳","水杯","盘子","碗","炒锅","汤锅","压力锅","电饭煲","料理机","台灯","灯泡","沙发","椅子","桌子","置物架","镜子","挂钟","花瓶","储物","清洁","拖把","四件套"});
 
-        CATEGORY_BRANDS.put("GROCERY", new String[]{"Tata","Aashirvaad","Fortune","Saffola","Amul","Mother Dairy","Nestle","Britannia","Parle","MDH","Everest","Patanjali","Dabur","ITC","HUL"});
-        CATEGORY_BRANDS.put("ELECTRONICS", new String[]{"Samsung","Apple","OnePlus","Xiaomi","Realme","Oppo","Vivo","Sony","LG","Panasonic","Philips","Lenovo","HP","Dell","Asus","JBL","boAt","Noise","Fire-Boltt","Canon"});
-        CATEGORY_BRANDS.put("FASHION", new String[]{"Nike","Adidas","Puma","Reebok","Levis","Zara","H&M","FabIndia","Biba","Allen Solly","Van Heusen","Peter England","Raymond","Bata","Woodland","Roadster","HRX","US Polo","Tommy Hilfiger","Arrow"});
-        CATEGORY_BRANDS.put("BEAUTY", new String[]{"Lakme","Maybelline","LOreal","Nivea","Dove","Himalaya","Biotique","Mamaearth","WOW","Plum","The Ordinary","Cetaphil","Neutrogena","Ponds","Garnier","Olay","Kama Ayurveda","Sugar","Nykaa","Innisfree"});
-        CATEGORY_BRANDS.put("HOME", new String[]{"IKEA","Pepperfry","Urban Ladder","Nilkamal","Godrej","Cello","Milton","Prestige","Hawkins","Bajaj","Havells","Philips","Pigeon","Amazon Basics","Solimo"});
+        CATEGORY_BRANDS.put("GROCERY", new String[]{"中粮","福临门","金龙鱼","鲁花","伊利","蒙牛","光明","三只松鼠","良品铺子","百草味","洽洽","旺旺","康师傅","统一","农夫山泉","海天","李锦记","太太乐","五芳斋","稻香村"});
+        CATEGORY_BRANDS.put("ELECTRONICS", new String[]{"华为","小米","荣耀","OPPO","vivo","一加","realme","联想","惠普","戴尔","华硕","海尔","美的","格力","海信","TCL","创维","苏泊尔","九阳","飞利浦","索尼","苹果","佳能","漫步者","安克"});
+        CATEGORY_BRANDS.put("FASHION", new String[]{"李宁","安踏","特步","361°","鸿星尔克","波司登","海澜之家","太平鸟","森马","以纯","美特斯邦威","回力","飞跃","百丽","他她","天美意","迪卡侬","耐克","阿迪达斯","优衣库"});
+        CATEGORY_BRANDS.put("BEAUTY", new String[]{"百雀羚","珀莱雅","自然堂","薇诺娜","玉泽","润百颜","夸迪","花西子","完美日记","橘朵","卡姿兰","毛戈平","相宜本草","佰草集","欧诗漫","韩束","丸美","大宝","郁美净","蜂花"});
+        CATEGORY_BRANDS.put("HOME", new String[]{"全友","顾家","林氏木业","源氏木语","喜临门","慕思","富安娜","罗莱","水星","梦洁","苏泊尔","九阳","美的","海尔","宜家","网易严选","京东京造","小米","华为","飞利浦"});
 
-        CATEGORY_PRICE_RANGES.put("GROCERY", new long[]{25, 800});
-        CATEGORY_PRICE_RANGES.put("ELECTRONICS", new long[]{499, 200000});
-        CATEGORY_PRICE_RANGES.put("FASHION", new long[]{199, 20000});
-        CATEGORY_PRICE_RANGES.put("BEAUTY", new long[]{99, 5000});
-        CATEGORY_PRICE_RANGES.put("HOME", new long[]{99, 30000});
+        CATEGORY_PRICE_RANGES.put("GROCERY", new long[]{9, 300});
+        CATEGORY_PRICE_RANGES.put("ELECTRONICS", new long[]{99, 15000});
+        CATEGORY_PRICE_RANGES.put("FASHION", new long[]{39, 2000});
+        CATEGORY_PRICE_RANGES.put("BEAUTY", new long[]{19, 800});
+        CATEGORY_PRICE_RANGES.put("HOME", new long[]{19, 8000});
 
-        CATEGORY_SUBCATEGORIES.put("GROCERY", new String[]{"Staples","Dairy & Eggs","Bakery","Beverages","Snacks","Spices & Condiments","Frozen Foods","Organic","Ready to Cook","Dry Fruits"});
-        CATEGORY_SUBCATEGORIES.put("ELECTRONICS", new String[]{"Smartphones","Laptops","Televisions","Audio & Headphones","Cameras","Wearables","Accessories","Home Appliances","Kitchen Appliances","Tablets","Gaming"});
-        CATEGORY_SUBCATEGORIES.put("FASHION", new String[]{"Men's Clothing","Women's Clothing","Kids' Clothing","Footwear","Accessories","Ethnic Wear","Sportswear","Innerwear","Bags & Wallets","Watches"});
-        CATEGORY_SUBCATEGORIES.put("BEAUTY", new String[]{"Skincare","Haircare","Makeup","Fragrances","Body Care","Men's Grooming","Nail Care","Beauty Tools","Organic & Natural","Suncare"});
-        CATEGORY_SUBCATEGORIES.put("HOME", new String[]{"Bedding","Bath","Kitchen & Dining","Furniture","Lighting","Home Decor","Storage","Cleaning","Garden & Outdoor"});
+        CATEGORY_SUBCATEGORIES.put("GROCERY", new String[]{"米面粮油","乳品蛋品","烘焙","饮料","休闲零食","调味酱料","速食","有机","方便食品","坚果干果"});
+        CATEGORY_SUBCATEGORIES.put("ELECTRONICS", new String[]{"手机","笔记本","电视","音频耳机","相机","穿戴","配件","大家电","厨房电器","平板","游戏"});
+        CATEGORY_SUBCATEGORIES.put("FASHION", new String[]{"男装","女装","童装","鞋靴","配饰","民族服饰","运动","内衣","箱包","手表"});
+        CATEGORY_SUBCATEGORIES.put("BEAUTY", new String[]{"护肤","护发","彩妆","香水","身体护理","男士护理","美甲","美妆工具","天然有机","防晒"});
+        CATEGORY_SUBCATEGORIES.put("HOME", new String[]{"床品","卫浴","厨房餐饮","家具","灯具","家居装饰","收纳","清洁","园艺户外"});
 
-        CATEGORY_DESCRIPTORS.put("GROCERY", new String[]{"Premium Quality","Pure & Natural","100% Organic","Farm Fresh","Traditional Recipe","Authentic Taste","Rich & Nutritious"});
-        CATEGORY_DESCRIPTORS.put("ELECTRONICS", new String[]{"Pro Series","Ultra HD","5G Ready","AI Powered","Smart Series","Premium Edition","Gaming Edition","Lite Edition","Plus Edition"});
-        CATEGORY_DESCRIPTORS.put("FASHION", new String[]{"Classic Fit","Slim Fit","Regular Fit","Premium Collection","Casual Wear","Formal Wear","Festive Collection","Everyday Wear"});
-        CATEGORY_DESCRIPTORS.put("BEAUTY", new String[]{"Hydrating Formula","Anti-Aging","SPF 50+","Vitamin C Enriched","Paraben Free","Dermatologist Tested","Natural Ingredients","Advanced Formula"});
-        CATEGORY_DESCRIPTORS.put("HOME", new String[]{"Premium Quality","Durable Design","Space Saving","Modern Style","Eco-Friendly","Multi-Purpose","Heavy Duty"});
+        CATEGORY_DESCRIPTORS.put("GROCERY", new String[]{"优质精选","纯天然","有机认证","产地直采","传统工艺","地道风味","营养丰富"});
+        CATEGORY_DESCRIPTORS.put("ELECTRONICS", new String[]{"Pro 系列","超高清","5G 全网通","AI 智能","智能系列","旗舰版","电竞版","轻薄版","增强版"});
+        CATEGORY_DESCRIPTORS.put("FASHION", new String[]{"经典版型","修身版型","常规版型","高端系列","休闲","商务","节日系列","日常百搭"});
+        CATEGORY_DESCRIPTORS.put("BEAUTY", new String[]{"保湿配方","抗衰老","SPF50+","维C精华","无添加","皮肤科测试","天然成分","进阶配方"});
+        CATEGORY_DESCRIPTORS.put("HOME", new String[]{"优质精选","耐用设计","节省空间","现代简约","环保材质","多功能","加重耐用"});
 
         CATEGORY_ATTRIBUTES.put("GROCERY", List.of(
-            new String[]{"Weight","250g","500g","1kg","2kg","5kg"},
-            new String[]{"Pack Size","1 Pack","2 Pack","5 Pack"},
-            new String[]{"Type","Premium","Standard","Organic","Classic"},
-            new String[]{"Country of Origin","India"}));
+            new String[]{"重量","250g","500g","1kg","2kg","5kg"},
+            new String[]{"规格","1袋","2袋","5袋"},
+            new String[]{"类型","优质","标准","有机","经典"},
+            new String[]{"产地","中国"}));
         CATEGORY_ATTRIBUTES.put("ELECTRONICS", List.of(
-            new String[]{"Color","Black","White","Silver","Gold","Blue"},
-            new String[]{"Warranty","1 Year","2 Years","6 Months"},
-            new String[]{"In the Box","1 Unit, User Manual, Warranty Card"},
-            new String[]{"Country of Origin","India","China","South Korea"}));
+            new String[]{"颜色","黑色","白色","银色","金色","蓝色"},
+            new String[]{"保修","1年","2年","6个月"},
+            new String[]{"包装清单","主机×1、说明书、保修卡"},
+            new String[]{"产地","中国"}));
         CATEGORY_ATTRIBUTES.put("FASHION", List.of(
-            new String[]{"Size","XS","S","M","L","XL","XXL"},
-            new String[]{"Color","Black","White","Blue","Red","Green","Grey","Brown"},
-            new String[]{"Material","Cotton","Polyester","Cotton Blend","Linen","Rayon"},
-            new String[]{"Fit","Regular Fit","Slim Fit","Loose Fit","Comfort Fit"},
-            new String[]{"Care","Machine Wash","Hand Wash Only","Dry Clean Only"}));
+            new String[]{"尺码","XS","S","M","L","XL","XXL"},
+            new String[]{"颜色","黑色","白色","蓝色","红色","绿色","灰色","棕色"},
+            new String[]{"材质","棉","聚酯纤维","棉混纺","亚麻","人造丝"},
+            new String[]{"版型","常规","修身","宽松","舒适"},
+            new String[]{"洗涤","机洗","仅手洗","仅干洗"}));
         CATEGORY_ATTRIBUTES.put("BEAUTY", List.of(
-            new String[]{"Skin Type","All Skin Types","Oily Skin","Dry Skin","Sensitive Skin"},
-            new String[]{"Volume","50ml","100ml","150ml","200ml","50g","100g"},
-            new String[]{"Key Ingredient","Hyaluronic Acid","Vitamin C","Niacinamide","Retinol","SPF 50"},
-            new String[]{"Form","Gel","Cream","Serum","Lotion","Oil"},
-            new String[]{"Suitable For","Men & Women","Women","Men"}));
+            new String[]{"肤质","所有肤质","油性","干性","敏感"},
+            new String[]{"容量","50ml","100ml","150ml","200ml","50g","100g"},
+            new String[]{"核心成分","玻尿酸","维C","烟酰胺","视黄醇","SPF50"},
+            new String[]{"质地","凝胶","霜","精华","乳液","油"},
+            new String[]{"适用","男女","女","男"}));
         CATEGORY_ATTRIBUTES.put("HOME", List.of(
-            new String[]{"Material","Stainless Steel","Plastic","Wood","Aluminium","Cotton"},
-            new String[]{"Color","White","Black","Grey","Brown","Beige","Blue"},
-            new String[]{"Dimensions","30x20x10 cm","45x30x15 cm","60x40x20 cm"},
-            new String[]{"Warranty","6 Months","1 Year","2 Years"}));
+            new String[]{"材质","不锈钢","塑料","木","铝","棉"},
+            new String[]{"颜色","白色","黑色","灰色","棕色","米色","蓝色"},
+            new String[]{"尺寸","30x20x10 cm","45x30x15 cm","60x40x20 cm"},
+            new String[]{"保修","6个月","1年","2年"}));
     }
 
     public String detectCategory(String query) {
@@ -104,7 +104,7 @@ public class MockDataGeneratorService {
     }
 
     public String normalizeSearchKey(String query) {
-        return query.toLowerCase().trim().replaceAll("[^a-z0-9\\s]", "").replaceAll("\\s+", "_");
+        return query.toLowerCase().trim().replaceAll("[^a-z0-9\\u4e00-\\u9fa5\\s]", "").replaceAll("\\s+", "_");
     }
 
     private <T> T pick(T[] arr, long seed) { return arr[(int)(Math.abs(seed) % arr.length)]; }
@@ -131,7 +131,7 @@ public class MockDataGeneratorService {
             .brand(brand).model(model)
             .imageUrl("https://picsum.photos/seed/" + searchKey + "/400/400")
             .additionalImages("[\"https://picsum.photos/seed/" + searchKey + "a/400/400\",\"https://picsum.photos/seed/" + searchKey + "b/400/400\"]")
-            .price(price).mrp(mrp).currency("INR").searchKey(searchKey)
+            .price(price).mrp(mrp).currency("CNY").searchKey(searchKey)
             .averageRating(rating).reviewCount(reviewCount).stockQuantity(stock)
             .build();
     }
@@ -143,11 +143,11 @@ public class MockDataGeneratorService {
 
     private String generateDescription(String query, String category, String brand, String descriptor) {
         Map<String, String> templates = new HashMap<>();
-        templates.put("GROCERY",  brand + " " + capitalize(query) + " (" + descriptor + ") is crafted with the finest ingredients for authentic taste and superior quality. Carefully sourced and processed to retain maximum nutrition. Free from artificial additives. Perfect for everyday healthy cooking.");
-        templates.put("ELECTRONICS", brand + " " + capitalize(query) + " " + descriptor + " is engineered for peak performance with cutting-edge technology. Features advanced processing, premium build quality, and smart connectivity. Backed by " + brand + "'s industry-leading after-sales service and " + (new long[]{1, 2}[(int)(Math.abs(query.hashCode()) % 2)]) + " year warranty.");
-        templates.put("FASHION",   "Elevate your wardrobe with " + brand + " " + capitalize(query) + " (" + descriptor + "). Crafted from premium materials for superior comfort and style, perfect for casual and semi-formal occasions. Versatile design ensures you look your best wherever you go. Machine washable and easy to maintain.");
-        templates.put("BEAUTY",    "Transform your routine with " + brand + " " + capitalize(query) + " - " + descriptor + ". Formulated with scientifically proven ingredients that nourish and protect. Dermatologist-tested and suitable for all skin types. Paraben-free, cruelty-free. See visible results in 4 weeks.");
-        templates.put("HOME",      "Transform your living space with " + brand + " " + capitalize(query) + " (" + descriptor + "). Designed with a blend of functionality and aesthetics. Made from durable, high-quality materials. Smart investment that enhances both the beauty and utility of your home.");
+        templates.put("GROCERY",  brand + " " + capitalize(query) + "（" + descriptor + "）精选优质原料，风味地道、品质上乘。产地直采、精细加工，保留更多营养。无人工添加剂，适合日常健康饮食。");
+        templates.put("ELECTRONICS", brand + " " + capitalize(query) + " " + descriptor + " 采用前沿技术，性能强劲。做工扎实、连接智能，体验流畅。享 " + brand + " 全国联保与 " + (new long[]{1, 2}[(int)(Math.abs(query.hashCode()) % 2)]) + " 年质保。");
+        templates.put("FASHION",   brand + " " + capitalize(query) + "（" + descriptor + "）选用优质面料，舒适有型。休闲与通勤皆宜，百搭耐穿。支持机洗，打理省心。");
+        templates.put("BEAUTY",    brand + " " + capitalize(query) + "（" + descriptor + "）配方科学温和，滋养修护。经皮肤科测试，适合多种肤质。无添加、无动物实验，坚持使用可见改善。");
+        templates.put("HOME",      brand + " " + capitalize(query) + "（" + descriptor + "）兼顾实用与美观。材质耐用、做工精细。为居家空间提升质感与便利。");
         return templates.getOrDefault(category, templates.get("ELECTRONICS"));
     }
 
@@ -183,7 +183,7 @@ public class MockDataGeneratorService {
         for (int i = 0; i < count; i++) {
             final int idx = i;
             final String key = base + (idx == 0 ? "" : "_v" + idx);
-            products.add(productRepository.findBySearchKey(key).orElseGet(() -> generateProduct(key, query + (idx > 0 ? " variant " + idx : ""))));
+            products.add(productRepository.findBySearchKey(key).orElseGet(() -> generateProduct(key, query + (idx > 0 ? " 款" + idx : ""))));
         }
         saveProductsAsync(products);
         return products;

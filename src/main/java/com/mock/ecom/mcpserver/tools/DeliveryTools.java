@@ -16,7 +16,7 @@ public class DeliveryTools {
     private final DeliveryService deliveryService;
     private final ToolResponseHelper helper;
 
-    @Tool(description = "Get estimated delivery time and options for a product to a specific 6-digit Indian pincode. Returns standard and express delivery options with estimated dates, charges, and carrier info. Metro cities (Delhi, Mumbai, Bangalore, Chennai, Kolkata, Hyderabad) get 1-2 day delivery. Tier-2 cities get 3-4 days. Other areas get 5-7 days.")
+    @Tool(description = "Get estimated delivery time and options for a product to a specific 6-digit Chinese postal code. Returns standard and express delivery options with estimated dates, charges, and carrier info. Metro cities (北京, 上海, 广州, 深圳, 杭州, 成都, 武汉, 南京) get 1-2 day delivery. Tier-2 cities get 3-4 days. Other areas get 5-7 days.")
     public String getDeliveryTime(String productId, String pincode) {
         try {
             log.info("[Tool] getDeliveryTime productId={} pincode={}", productId, pincode);

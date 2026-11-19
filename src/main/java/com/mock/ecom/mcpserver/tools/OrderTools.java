@@ -64,14 +64,14 @@ public class OrderTools {
         }
     }
 
-    @Tool(description = "Get paginated list of all orders for the authenticated customer. Returns order summaries with order number, date, total amount, status, and item count. Use page (0-based) and pageSize to paginate. Requires valid sessionId.")
+    @Tool(description = "Get paginated list of all orders for the authenticated customer. Returns order summaries with order number, date, total amount, status, and item count. Use page (1-based, first page = 1) and pageSize to paginate. Requires valid sessionId.")
     @Transactional(readOnly = true, noRollbackFor = Exception.class)
     public String getOrders(String sessionId, Integer page, Integer pageSize) {
         try {
             log.info("[Tool] getOrders session={} page={}", sessionId, page);
-            int p = page != null ? page : 0;
+            int p = page != null ? Math.max(1, page) : 1;
             int s = pageSize != null ? pageSize : 10;
-            Page<Order> orders = orderService.getOrders(sessionId, p, s);
+            Page<Order> orders = orderService.getOrders(sessionId, p - 1, s);
             Map<String, Object> result = new LinkedHashMap<>();
             result.put("page", p);
             result.put("totalElements", orders.getTotalElements());
@@ -93,14 +93,14 @@ public class OrderTools {
         }
     }
 
-    @Tool(description = "Get paginated list of all shipments for the authenticated customer across all orders. Returns shipment details with tracking number, carrier, status, estimated delivery date, and delivery pincode. Requires valid sessionId.")
+    @Tool(description = "Get paginated list of all shipments for the authenticated customer across all orders. Returns shipment details with tracking number, carrier, status, estimated delivery date, and delivery pincode. Pagination: page is 1-based (first page = 1). Requires valid sessionId.")
     @Transactional(readOnly = true, noRollbackFor = Exception.class)
     public String getShipments(String sessionId, Integer page, Integer pageSize) {
         try {
             log.info("[Tool] getShipments session={}", sessionId);
-            int p = page != null ? page : 0;
+            int p = page != null ? Math.max(1, page) : 1;
             int s = pageSize != null ? pageSize : 10;
-            Page<Shipment> shipments = orderService.getShipments(sessionId, p, s);
+            Page<Shipment> shipments = orderService.getShipments(sessionId, p - 1, s);
             Map<String, Object> result = new LinkedHashMap<>();
             result.put("page", p);
             result.put("totalElements", shipments.getTotalElements());

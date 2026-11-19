@@ -24,14 +24,14 @@ public class TicketTools {
     private final TicketCommentRepository ticketCommentRepository;
     private final ToolResponseHelper helper;
 
-    @Tool(description = "Get paginated list of all customer support tickets for the authenticated user. Returns ticket list with ID, subject, type, priority, status, and dates. Ticket types: DELIVERY_ISSUE, RETURN_REQUEST, PAYMENT_ISSUE, PRODUCT_QUALITY, CANCELLATION, OTHER. Requires valid sessionId.")
+    @Tool(description = "Get paginated list of all customer support tickets for the authenticated user. Returns ticket list with ID, subject, type, priority, status, and dates. Ticket types: DELIVERY_ISSUE, RETURN_REQUEST, PAYMENT_ISSUE, PRODUCT_QUALITY, CANCELLATION, OTHER. Pagination: page is 1-based (first page = 1). Requires valid sessionId.")
     @Transactional(readOnly = true, noRollbackFor = Exception.class)
     public String getTickets(String sessionId, Integer page, Integer pageSize) {
         try {
             log.info("[Tool] getTickets session={}", sessionId);
-            int p = page != null ? page : 0;
+            int p = page != null ? Math.max(1, page) : 1;
             int s = pageSize != null ? pageSize : 10;
-            Page<Ticket> tickets = ticketService.getTickets(sessionId, p, s);
+            Page<Ticket> tickets = ticketService.getTickets(sessionId, p - 1, s);
             Map<String, Object> result = new LinkedHashMap<>();
             result.put("page", p);
             result.put("totalElements", tickets.getTotalElements());

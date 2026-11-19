@@ -33,25 +33,25 @@ public class AddressService {
     public List<Address> generateMockAddresses(Customer customer) {
         long seed = Math.abs(customer.getPhoneNumber().hashCode());
         String[][] cities = {
-            {"Mumbai","Maharashtra","400001"},{"Delhi","Delhi","110001"},
-            {"Bangalore","Karnataka","560001"},{"Chennai","Tamil Nadu","600001"},
-            {"Kolkata","West Bengal","700001"},{"Hyderabad","Telangana","500001"},
-            {"Pune","Maharashtra","411001"},{"Ahmedabad","Gujarat","380001"}
+            {"北京","北京市","100000"},{"上海","上海市","200000"},
+            {"广州","广东省","510000"},{"深圳","广东省","518000"},
+            {"杭州","浙江省","310000"},{"成都","四川省","610000"},
+            {"武汉","湖北省","430000"},{"南京","江苏省","210000"}
         };
         String[] city1 = cities[(int)(seed % cities.length)];
         String[] city2 = cities[(int)((seed + 3) % cities.length)];
         Address home = addressRepository.save(Address.builder()
             .customer(customer)
-            .recipientName(customer.getName() != null ? customer.getName() : "Customer")
+            .recipientName(customer.getName() != null ? customer.getName() : "顾客")
             .phoneNumber(customer.getPhoneNumber())
-            .addressLine1((10 + seed % 990) + ", " + new String[]{"Park Street","MG Road","Brigade Road","Linking Road","Anna Salai"}[(int)(seed % 5)])
+            .addressLine1(new String[]{"人民路","中山路","解放路","建设路","和平路"}[(int)(seed % 5)] + (10 + seed % 990) + "号")
             .city(city1[0]).state(city1[1]).pincode(city1[2])
             .type(Address.AddressType.HOME).isDefault(true).build());
         Address work = addressRepository.save(Address.builder()
             .customer(customer)
-            .recipientName(customer.getName() != null ? customer.getName() : "Customer")
+            .recipientName(customer.getName() != null ? customer.getName() : "顾客")
             .phoneNumber(customer.getPhoneNumber())
-            .addressLine1("Office No " + (seed % 99 + 1) + ", " + new String[]{"Tech Park","Business Hub","Corporate Tower","Cyber City"}[(int)((seed + 1) % 4)])
+            .addressLine1(new String[]{"科技园区","金融中心","创业大厦","软件园"}[(int)((seed + 1) % 4)] + (seed % 99 + 1) + "室")
             .city(city2[0]).state(city2[1]).pincode(city2[2])
             .type(Address.AddressType.WORK).isDefault(false).build());
         return List.of(home, work);

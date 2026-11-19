@@ -17,7 +17,7 @@ public class PaymentTools {
     private final PaymentService paymentService;
     private final ToolResponseHelper helper;
 
-    @Tool(description = "Initiate payment for a checkout. Provide checkoutId (from selectAddress), paymentMethod (UPI/CARD/NETBANKING/COD/WALLET), and sessionId. Returns paymentId and payment details. Mock payments auto-succeed. For COD, order is confirmed immediately. After payment, use getPaymentStatus to get the orderId for tracking.")
+    @Tool(description = "Initiate payment for a checkout. Provide checkoutId (from selectAddress), paymentMethod (ALIPAY/WECHAT/UNIONPAY/CARD/COD/WALLET), and sessionId. Returns paymentId and payment details. Mock payments auto-succeed. For COD, order is confirmed immediately. After payment, use getPaymentStatus to get the orderId for tracking.")
     public String initiatePayment(String checkoutId, String paymentMethod, String sessionId) {
         try {
             log.info("[Tool] initiatePayment checkoutId={} method={} session={}", checkoutId, paymentMethod, sessionId);

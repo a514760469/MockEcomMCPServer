@@ -74,7 +74,7 @@ public class ProductSeedExportService {
             seed.put("imageUrl", product.getImageUrl());
             seed.put("price", product.getPrice() != null ? product.getPrice().doubleValue() : null);
             seed.put("mrp", product.getMrp() != null ? product.getMrp().doubleValue() : null);
-            seed.put("currency", product.getCurrency() != null ? product.getCurrency() : "INR");
+            seed.put("currency", product.getCurrency() != null ? product.getCurrency() : "CNY");
             seed.put("size", product.getSize());
             seed.put("color", product.getColor());
             seed.put("material", product.getMaterial());

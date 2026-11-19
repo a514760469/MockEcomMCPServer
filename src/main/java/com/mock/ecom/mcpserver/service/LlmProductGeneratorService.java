@@ -29,11 +29,10 @@ public class LlmProductGeneratorService {
     @Value("${app.llm.api-key:}")
     private String apiKey;
 
-    @Value("${app.llm.model:claude-haiku-4-5-20251001}")
+    @Value("${app.llm.model:qwen3.8-27b}")
     private String model;
 
-    private static final String ANTHROPIC_API_URL = "https://api.anthropic.com/v1/messages";
-    private static final String ANTHROPIC_VERSION = "2023-06-01";
+    private static final String DASHSCOPE_API_URL = "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions";
 
     private final HttpClient httpClient;
     private final Random random = new Random();
@@ -61,7 +60,7 @@ public class LlmProductGeneratorService {
 
         try {
             String prompt = buildPrompt(category, query, count);
-            String responseText = callAnthropicApi(prompt);
+            String responseText = callDashScopeApi(prompt);
             return parseAndSaveProducts(responseText);
         } catch (Exception e) {
             log.error("LLM product generation failed for query='{}', category='{}': {}", query, category, e.getMessage(), e);
@@ -71,39 +70,40 @@ public class LlmProductGeneratorService {
 
     private String buildPrompt(String category, String query, int count) {
         return String.format("""
-                Generate %d realistic Indian market ecommerce products for the search query "%s" in the "%s" category.
+                生成 %d 个真实的中国市场电商商品，对应用户搜索词 "%s"，类目为 "%s"。
 
-                Return ONLY a valid JSON array (no markdown, no explanation) with exactly %d product objects.
-                Each product object must have these fields:
-                - title: string (product title with brand and model)
-                - description: string (detailed product description, 2-3 sentences)
-                - category: string (one of: ELECTRONICS, FASHION, GROCERY, BEAUTY, HOME)
-                - subCategory: string (subcategory name)
-                - brand: string (real Indian or international brand sold in India)
-                - model: string (model number/name)
-                - imageUrl: string (use format: https://picsum.photos/seed/PRODUCTNAME/400/400)
-                - price: number (selling price in INR, realistic for Indian market)
-                - mrp: number (MRP in INR, must be >= price)
-                - currency: "INR"
-                - size: string (size if applicable, else null)
-                - color: string (color if applicable, else null)
-                - material: string (material if applicable, else null)
-                - weight: string (weight if applicable, else null)
-                - stockQuantity: integer (between 10 and 500)
-                - attributes: object (key-value map of additional product attributes like warranty, processor, RAM for electronics; fabric, fit for fashion; etc.)
+                只返回一个合法 JSON 数组（不要 markdown、不要解释），恰好 %d 个商品对象。
+                每个商品对象必须包含以下字段：
+                - title: 字符串（含品牌和型号的中文商品标题）
+                - description: 字符串（2-3 句中文商品描述）
+                - category: 字符串（只能是: ELECTRONICS, FASHION, GROCERY, BEAUTY, HOME）
+                - subCategory: 字符串（中文子类目名）
+                - brand: 字符串（在中国市场销售的真实品牌）
+                - model: 字符串（型号）
+                - imageUrl: 字符串（格式: https://picsum.photos/seed/PRODUCTNAME/400/400）
+                - price: 数字（人民币售价，符合中国市场行情）
+                - mrp: 数字（人民币划线价，必须 >= price）
+                - currency: "CNY"
+                - size: 字符串（尺码，不适用则 null）
+                - color: 字符串（颜色，不适用则 null）
+                - material: 字符串（材质，不适用则 null）
+                - weight: 字符串（重量，不适用则 null）
+                - stockQuantity: 整数（10 到 500）
+                - attributes: 对象（中文键值的附加属性，如保修、处理器、内存；面料、版型等）
 
-                Use REAL Indian brands like Samsung, OnePlus, Boat, Lakme, Himalaya, Tata, Fortune, Amul, Bata, Fabindia, Prestige, Philips, Sony, Xiaomi, etc.
-                Use realistic INR pricing (price should be less than mrp, meaningful discounts).
-                Make products diverse and specific to the query.
+                使用真实国内品牌，如 华为、小米、荣耀、OPPO、vivo、海尔、美的、格力、联想、李宁、安踏、波司登、三只松鼠、良品铺子、伊利、蒙牛、百雀羚、珀莱雅、自然堂、全友、顾家、苏泊尔、九阳 等。
+                价格用人民币，price 小于 mrp，折扣合理。
+                商品要多样且贴合搜索词。
 
-                Return only the JSON array, starting with [ and ending with ].
+                只返回 JSON 数组，以 [ 开始、以 ] 结束。
                 """, count, query, category, count);
     }
 
-    private String callAnthropicApi(String prompt) throws Exception {
+    private String callDashScopeApi(String prompt) throws Exception {
         Map<String, Object> requestBody = new LinkedHashMap<>();
         requestBody.put("model", model);
         requestBody.put("max_tokens", 4096);
+        requestBody.put("enable_thinking", false);
         requestBody.put("messages", List.of(
                 Map.of("role", "user", "content", prompt)
         ));
@@ -111,10 +111,9 @@ public class LlmProductGeneratorService {
         String requestJson = objectMapper.writeValueAsString(requestBody);
 
         HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(ANTHROPIC_API_URL))
-                .timeout(Duration.ofSeconds(60))
-                .header("x-api-key", apiKey)
-                .header("anthropic-version", ANTHROPIC_VERSION)
+                .uri(URI.create(DASHSCOPE_API_URL))
+                .timeout(Duration.ofSeconds(120))
+                .header("Authorization", "Bearer " + apiKey)
                 .header("content-type", "application/json")
                 .POST(HttpRequest.BodyPublishers.ofString(requestJson))
                 .build();
@@ -122,15 +121,15 @@ public class LlmProductGeneratorService {
         HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
 
         if (response.statusCode() != 200) {
-            throw new RuntimeException("Anthropic API returned status " + response.statusCode() + ": " + response.body());
+            throw new RuntimeException("DashScope API returned status " + response.statusCode() + ": " + response.body());
         }
 
         JsonNode root = objectMapper.readTree(response.body());
-        JsonNode content = root.path("content");
-        if (content.isEmpty()) {
-            throw new RuntimeException("Empty content in Anthropic API response");
+        JsonNode choices = root.path("choices");
+        if (choices.isEmpty()) {
+            throw new RuntimeException("Empty choices in DashScope API response");
         }
-        return content.get(0).path("text").asText();
+        return choices.get(0).path("message").path("content").asText();
     }
 
     private List<Product> parseAndSaveProducts(String jsonText) throws Exception {
@@ -184,7 +183,7 @@ public class LlmProductGeneratorService {
         String category = node.path("category").asText("ELECTRONICS");
 
         // Generate unique searchKey
-        String searchKeyBase = category.toLowerCase() + "_" + title.toLowerCase().replaceAll("[^a-z0-9]", "_");
+        String searchKeyBase = category.toLowerCase() + "_" + title.toLowerCase().replaceAll("[^a-z0-9\\u4e00-\\u9fa5]", "_");
         String searchKey = searchKeyBase + "_" + UUID.randomUUID().toString().replace("-", "").substring(0, 8);
 
         double price = node.path("price").asDouble(999.0);
@@ -199,6 +198,9 @@ public class LlmProductGeneratorService {
         String imageUrl = node.path("imageUrl").asText(null);
         if (imageUrl == null || imageUrl.isBlank()) {
             String urlSlug = title.toLowerCase().replaceAll("[^a-z0-9]", "-").replaceAll("-+", "-");
+            if (urlSlug.replace("-", "").isEmpty()) {
+                urlSlug = Integer.toHexString(title.hashCode());
+            }
             imageUrl = "https://picsum.photos/seed/" + urlSlug + "/400/400";
         }
 
@@ -212,7 +214,7 @@ public class LlmProductGeneratorService {
                 .imageUrl(imageUrl)
                 .price(BigDecimal.valueOf(price))
                 .mrp(BigDecimal.valueOf(mrp))
-                .currency(node.path("currency").asText("INR"))
+                .currency(node.path("currency").asText("CNY"))
                 .size(nullIfBlank(node.path("size").asText(null)))
                 .color(nullIfBlank(node.path("color").asText(null)))
                 .material(nullIfBlank(node.path("material").asText(null)))

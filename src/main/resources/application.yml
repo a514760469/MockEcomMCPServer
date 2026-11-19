@@ -29,6 +29,9 @@ spring:
         version: 1.0.0
         type: SYNC
         instructions: "Mock Ecommerce MCP Server providing 35+ tools for product search, cart management, orders, reviews, wishlist, support tickets, and Swiggy restaurant data (restaurants across 50 Indian cities with full menu details)."
+  mvc:
+    async:
+      request-timeout: -1
 
 server:
   port: 8080
@@ -56,8 +59,8 @@ app:
     default-page-size: 10
     max-page-size: 50
   llm:
-    api-key: ${ANTHROPIC_API_KEY:}
-    model: claude-haiku-4-5-20251001
+    api-key: ${AI_DASHSCOPE_API_KEY:}
+    model: qwen3.8-max-0902
     enabled: true
   scraper:
     # Delay between Swiggy API requests in milliseconds (respect rate limits)

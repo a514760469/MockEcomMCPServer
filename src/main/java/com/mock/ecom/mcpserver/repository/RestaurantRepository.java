@@ -30,14 +30,14 @@ public interface RestaurantRepository extends JpaRepository<Restaurant, Long> {
     List<Restaurant> findUnscrapedMenuRestaurants(Pageable pageable);
 
     @Query(value = "SELECT r FROM Restaurant r JOIN FETCH r.city c WHERE " +
-           "(:cityName IS NULL OR c.name = :cityName) AND " +
-           "(:cuisine IS NULL OR LOWER(r.cuisines) LIKE LOWER(CONCAT('%', :cuisine, '%'))) AND " +
-           "(:name IS NULL OR LOWER(r.name) LIKE LOWER(CONCAT('%', :name, '%'))) AND " +
+           "(:cityName IS NULL OR c.name = CAST(:cityName AS string)) AND " +
+           "(:cuisine IS NULL OR LOWER(r.cuisines) LIKE LOWER(CONCAT('%', CAST(:cuisine AS string), '%'))) AND " +
+           "(:name IS NULL OR LOWER(r.name) LIKE LOWER(CONCAT('%', CAST(:name AS string), '%'))) AND " +
            "(:isPureVeg IS NULL OR r.isPureVeg = :isPureVeg)",
            countQuery = "SELECT COUNT(r) FROM Restaurant r JOIN r.city c WHERE " +
-           "(:cityName IS NULL OR c.name = :cityName) AND " +
-           "(:cuisine IS NULL OR LOWER(r.cuisines) LIKE LOWER(CONCAT('%', :cuisine, '%'))) AND " +
-           "(:name IS NULL OR LOWER(r.name) LIKE LOWER(CONCAT('%', :name, '%'))) AND " +
+           "(:cityName IS NULL OR c.name = CAST(:cityName AS string)) AND " +
+           "(:cuisine IS NULL OR LOWER(r.cuisines) LIKE LOWER(CONCAT('%', CAST(:cuisine AS string), '%'))) AND " +
+           "(:name IS NULL OR LOWER(r.name) LIKE LOWER(CONCAT('%', CAST(:name AS string), '%'))) AND " +
            "(:isPureVeg IS NULL OR r.isPureVeg = :isPureVeg)")
     Page<Restaurant> searchRestaurants(
             @Param("cityName") String cityName,

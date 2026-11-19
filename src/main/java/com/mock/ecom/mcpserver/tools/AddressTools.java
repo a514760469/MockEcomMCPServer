@@ -35,7 +35,7 @@ public class AddressTools {
         }
     }
 
-    @Tool(description = "Select a delivery address for an active checkout. Provide checkoutId (from checkout response), addressId (from getAddresses response), and sessionId. Recalculates delivery charges and final grand total based on the selected address pincode. Free delivery for orders above Rs. 499.")
+    @Tool(description = "Select a delivery address for an active checkout. Provide checkoutId (from checkout response), addressId (from getAddresses response), and sessionId. Recalculates delivery charges and final grand total based on the selected address pincode. Free delivery for orders above ¥499.")
     public String selectAddress(String checkoutId, String addressId, String sessionId) {
         try {
             log.info("[Tool] selectAddress checkoutId={} addressId={} session={}", checkoutId, addressId, sessionId);
@@ -48,7 +48,7 @@ public class AddressTools {
             m.put("deliveryCharge", co.getDeliveryCharge());
             m.put("grandTotal", co.getGrandTotal());
             if (co.getAddress() != null) m.put("selectedAddress", addressToMap(co.getAddress()));
-            m.put("nextStep", "Call initiatePayment with checkoutId, paymentMethod (UPI/CARD/NETBANKING/COD/WALLET), and sessionId");
+            m.put("nextStep", "Call initiatePayment with checkoutId, paymentMethod (ALIPAY/WECHAT/UNIONPAY/CARD/COD/WALLET), and sessionId");
             return helper.toJson(m);
         } catch (Exception e) {
             log.error("[Tool] selectAddress error: {}", e.getMessage(), e);

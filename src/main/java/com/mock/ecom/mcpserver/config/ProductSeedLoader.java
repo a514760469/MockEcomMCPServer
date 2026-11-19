@@ -96,7 +96,7 @@ public class ProductSeedLoader implements ApplicationRunner {
                             .imageUrl(nullIfBlank(node.path("imageUrl").asText(null)))
                             .price(BigDecimal.valueOf(price))
                             .mrp(BigDecimal.valueOf(mrp))
-                            .currency(node.path("currency").asText("INR"))
+                            .currency(node.path("currency").asText("CNY"))
                             .size(nullIfBlank(node.path("size").asText(null)))
                             .color(nullIfBlank(node.path("color").asText(null)))
                             .material(nullIfBlank(node.path("material").asText(null)))

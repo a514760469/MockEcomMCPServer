@@ -43,14 +43,14 @@ public class WishlistTools {
         }
     }
 
-    @Tool(description = "Get paginated list of all products in the customer's wishlist. Returns wishlist items with full product details including current price, MRP, discount, availability status, and when the item was added. Requires valid sessionId.")
+    @Tool(description = "Get paginated list of all products in the customer's wishlist. Returns wishlist items with full product details including current price, MRP, discount, availability status, and when the item was added. Pagination: page is 1-based (first page = 1). Requires valid sessionId.")
     @Transactional(readOnly = true, noRollbackFor = Exception.class)
     public String getWishlist(String sessionId, Integer page, Integer pageSize) {
         try {
             log.info("[Tool] getWishlist session={} page={}", sessionId, page);
-            int p = page != null ? page : 0;
+            int p = page != null ? Math.max(1, page) : 1;
             int s = pageSize != null ? pageSize : 10;
-            Page<WishlistItem> items = wishlistService.getWishlist(sessionId, p, s);
+            Page<WishlistItem> items = wishlistService.getWishlist(sessionId, p - 1, s);
             Map<String, Object> result = new LinkedHashMap<>();
             result.put("page", p);
             result.put("totalElements", items.getTotalElements());

@@ -40,14 +40,14 @@ public class ProductDetailTools {
         }
     }
 
-    @Tool(description = "Get overall product rating summary and paginated list of customer reviews for a product. Returns average rating, rating distribution (5-star, 4-star count etc.), and individual reviews with title, description, rating, verified purchase badge, and helpful count.")
+    @Tool(description = "Get overall product rating summary and paginated list of customer reviews for a product. Returns average rating, rating distribution (5-star, 4-star count etc.), and individual reviews with title, description, rating, verified purchase badge, and helpful count. Pagination: page is 1-based (first page = 1).")
     public String getProductReviews(String productId, Integer page, Integer pageSize) {
         try {
             log.info("[Tool] getProductReviews productId={}", productId);
-            int p = page != null ? page : 0;
+            int p = page != null ? Math.max(1, page) : 1;
             int s = pageSize != null ? pageSize : 10;
             Product product = productService.getProductById(UUID.fromString(productId));
-            Page<Review> reviews = productService.getProductReviews(UUID.fromString(productId), p, s);
+            Page<Review> reviews = productService.getProductReviews(UUID.fromString(productId), p - 1, s);
             Map<String, Object> summary = new LinkedHashMap<>();
             summary.put("productId", productId);
             summary.put("averageRating", product.getAverageRating());

@@ -41,14 +41,14 @@ public class RestaurantTools {
         }
     }
 
-    @Tool(description = "Search for restaurants by city, cuisine, name, or veg/non-veg preference. All parameters are optional. cityName: e.g. 'Mumbai', 'Bangalore'. cuisine: e.g. 'Indian', 'Chinese', 'Pizza'. name: partial restaurant name. isPureVeg: true/false. Returns restaurant details including rating, delivery time, cost for two, cuisines, and discount offers.")
+    @Tool(description = "Search for restaurants by city, cuisine, name, or veg/non-veg preference. All parameters are optional. cityName: e.g. 'Mumbai', 'Bangalore'. cuisine: e.g. 'Indian', 'Chinese', 'Pizza'. name: partial restaurant name. isPureVeg: true/false. Returns restaurant details including rating, delivery time, cost for two, cuisines, and discount offers. Pagination: page is 1-based (first page = 1).")
     public String searchRestaurants(String cityName, String cuisine, String name,
                                      Boolean isPureVeg, Integer page, Integer pageSize) {
         try {
             log.info("[Tool] searchRestaurants city={} cuisine={} name={} veg={}", cityName, cuisine, name, isPureVeg);
-            int p = page != null ? page : 0;
+            int p = page != null ? Math.max(1, page) : 1;
             int s = pageSize != null ? Math.min(pageSize, 50) : 20;
-            Page<Restaurant> result = queryService.searchRestaurants(cityName, cuisine, name, isPureVeg, p, s);
+            Page<Restaurant> result = queryService.searchRestaurants(cityName, cuisine, name, isPureVeg, p - 1, s);
             Map<String, Object> response = new LinkedHashMap<>();
             response.put("page", p);
             response.put("pageSize", s);
@@ -102,13 +102,13 @@ public class RestaurantTools {
         }
     }
 
-    @Tool(description = "Search for specific menu items across all restaurants in a city. Useful for finding which restaurants serve a particular dish. query: item name to search (e.g. 'biryani', 'pizza'). cityName: limit to a specific city. Returns matching items with restaurant name, price, veg flag, and availability.")
+    @Tool(description = "Search for specific menu items across all restaurants in a city. Useful for finding which restaurants serve a particular dish. query: item name to search (e.g. 'biryani', 'pizza'). cityName: limit to a specific city. Returns matching items with restaurant name, price, veg flag, and availability. Pagination: page is 1-based (first page = 1).")
     public String searchMenuItems(String query, String cityName, Integer page, Integer pageSize) {
         try {
             log.info("[Tool] searchMenuItems query={} city={}", query, cityName);
-            int p = page != null ? page : 0;
+            int p = page != null ? Math.max(1, page) : 1;
             int s = pageSize != null ? Math.min(pageSize, 50) : 20;
-            var result = queryService.searchRestaurantsByMenuItem(query, cityName, p, s);
+            var result = queryService.searchRestaurantsByMenuItem(query, cityName, p - 1, s);
             Map<String, Object> response = new LinkedHashMap<>();
             response.put("query", query);
             response.put("city", cityName);

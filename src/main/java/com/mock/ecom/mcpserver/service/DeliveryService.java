@@ -12,9 +12,9 @@ import java.util.*;
 @RequiredArgsConstructor
 public class DeliveryService {
 
-    private static final Set<String> METRO_PREFIXES = Set.of("110","111","400","401","560","561","600","601","700","500","501");
-    private static final Set<String> TIER2_PREFIXES = Set.of("302","411","380","462","226","641","682","800","440","530");
-    private static final String[] CARRIERS = {"Delhivery","BlueDart","DTDC","Ekart","Xpressbees","Shadowfax"};
+    private static final Set<String> METRO_PREFIXES = Set.of("100","200","510","518","310","610","430","210","300","400");
+    private static final Set<String> TIER2_PREFIXES = Set.of("710","410","450","250","266","116","350","361","530","650","230","330","110","130","150","050","030","010","730","810","750","830","850","570","550");
+    private static final String[] CARRIERS = {"顺丰速运","京东物流","中通快递","圆通速递","韵达快递","邮政EMS"};
 
     public Map<String, Object> getDeliveryTime(String productId, String pincode) {
         String prefix = pincode != null && pincode.length() >= 3 ? pincode.substring(0, 3) : "999";
@@ -27,7 +27,7 @@ public class DeliveryService {
         result.put("freeDeliveryThreshold", 499);
         result.put("deliveryOptions", List.of(
             Map.of("type","STANDARD","estimatedDays",standardDays,"estimatedDate",LocalDate.now().plusDays(standardDays).toString(),"charge",0,"carrier",carrier),
-            Map.of("type","EXPRESS","estimatedDays",expressDays,"estimatedDate",LocalDate.now().plusDays(expressDays).toString(),"charge",expressDays<=1?99:49,"carrier","BlueDart")
+            Map.of("type","EXPRESS","estimatedDays",expressDays,"estimatedDate",LocalDate.now().plusDays(expressDays).toString(),"charge",expressDays<=1?99:49,"carrier","顺丰速运")
         ));
         return result;
     }

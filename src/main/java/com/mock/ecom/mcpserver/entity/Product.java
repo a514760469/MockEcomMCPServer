@@ -55,7 +55,7 @@ public class Product {
 
     @Column(name = "currency", length = 10)
     @Builder.Default
-    private String currency = "INR";
+    private String currency = "CNY";
 
     @Column(name = "size")
     private String size;
