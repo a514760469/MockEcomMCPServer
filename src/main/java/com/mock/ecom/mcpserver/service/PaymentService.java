@@ -16,6 +16,13 @@ import java.util.*;
 @RequiredArgsConstructor
 public class PaymentService {
 
+    /** 测试场景手机号：13000000000 慢响应（facade 层 sleep，模拟"已执行但响应丢失"） */
+    public static final String PHONE_SLOW = "13000000000";
+    /** 测试场景手机号：13000000001 网关拒付（确定性失败，不产生任何数据） */
+    public static final String PHONE_DECLINED = "13000000001";
+    /** 测试场景手机号：13000000002 支付卡在 PROCESSING（不建订单，getPaymentStatus 永远处理中） */
+    public static final String PHONE_STUCK = "13000000002";
+
     private final PaymentRepository paymentRepository;
     private final CheckoutRepository checkoutRepository;
     private final OrderRepository orderRepository;
@@ -31,6 +38,24 @@ public class PaymentService {
         Checkout checkout = checkoutService.getCheckout(UUID.fromString(checkoutId), sessionId);
         if (checkout.getStatus() != Checkout.CheckoutStatus.ADDRESS_SELECTED)
             throw new IllegalArgumentException("Please select address before payment");
+
+        // 测试场景：网关拒付——确定性失败，先于一切状态变更，可安全同参重试
+        if (PHONE_DECLINED.equals(customer.getPhoneNumber())) {
+            throw new IllegalArgumentException("Payment declined by gateway: RISK_REJECT (mock test scenario)");
+        }
+        // 测试场景：支付卡在 PROCESSING——落 PROCESSING 流水与状态，不建订单，供对账用例使用
+        if (PHONE_STUCK.equals(customer.getPhoneNumber())) {
+            checkout.setStatus(Checkout.CheckoutStatus.PAYMENT_INITIATED);
+            checkoutRepository.save(checkout);
+            return paymentRepository.save(Payment.builder()
+                .checkout(checkout).customer(customer)
+                .amount(checkout.getGrandTotal())
+                .status(Payment.PaymentStatus.PROCESSING)
+                .paymentMethod(paymentMethod)
+                .transactionId("TXN" + System.currentTimeMillis())
+                .build());
+        }
+
         checkout.setStatus(Checkout.CheckoutStatus.PAYMENT_INITIATED);
         checkoutRepository.save(checkout);
         Payment payment = Payment.builder()
@@ -63,6 +88,27 @@ public class PaymentService {
         result.put("paymentMethod", payment.getPaymentMethod());
         result.put("transactionId", payment.getTransactionId());
         if (payment.getOrder() != null) result.put("orderId", payment.getOrder().getId().toString());
+        return result;
+    }
+
+    /** 对账场景：超时/断连后 paymentId 已丢失，只有 checkoutId 也能查回全部支付流水 */
+    @Transactional(readOnly = true, noRollbackFor = Exception.class)
+    public List<Map<String, Object>> getPaymentsByCheckout(String checkoutId, String sessionId) {
+        Checkout checkout = checkoutService.getCheckout(UUID.fromString(checkoutId), sessionId);
+        List<Payment> payments = paymentRepository.findByCheckout(checkout);
+        if (payments.isEmpty()) throw new IllegalArgumentException("No payment attempt found for this checkout");
+        List<Map<String, Object>> result = new ArrayList<>();
+        for (Payment p : payments) {
+            Map<String, Object> m = new LinkedHashMap<>();
+            m.put("paymentId", p.getId().toString());
+            m.put("checkoutId", checkoutId);
+            m.put("status", p.getStatus().name());
+            m.put("amount", p.getAmount());
+            m.put("paymentMethod", p.getPaymentMethod());
+            m.put("transactionId", p.getTransactionId());
+            if (p.getOrder() != null) m.put("orderId", p.getOrder().getId().toString());
+            result.add(m);
+        }
         return result;
     }
 

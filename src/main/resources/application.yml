@@ -60,7 +60,7 @@ app:
     max-page-size: 50
   llm:
     api-key: ${AI_DASHSCOPE_API_KEY:}
-    model: qwen3.8-max-0902
+    model: deepseek-v4.1-flash
     enabled: true
   scraper:
     # Delay between Swiggy API requests in milliseconds (respect rate limits)

@@ -44,8 +44,7 @@ public class ProductApiController {
             map.put("reviewCount", p.getReviewCount());
             map.put("stockQuantity", p.getStockQuantity());
             map.put("imageUrl", p.getImageUrl());
-            String desc = p.getDescription();
-            map.put("description", desc != null && desc.length() > 200 ? desc.substring(0, 200) : desc);
+            map.put("description", p.getDescription());
             return map;
         }).toList();
 

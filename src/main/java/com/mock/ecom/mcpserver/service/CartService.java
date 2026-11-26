@@ -9,6 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -44,6 +45,12 @@ public class CartService {
         }
         recalculateCart(cart);
         return cartRepository.findById(cart.getId()).orElse(cart);
+    }
+
+    @Transactional(readOnly = true, noRollbackFor = Exception.class)
+    public Optional<Cart> getActiveCart(String sessionId) {
+        Customer customer = authService.getCustomerFromSession(sessionId);
+        return cartRepository.findFirstByCustomerAndStatus(customer, Cart.CartStatus.ACTIVE);
     }
 
     private void recalculateCart(Cart cart) {

@@ -57,6 +57,26 @@ public class CartTools {
         }
     }
 
+    @Tool(description = "View the customer's current active shopping cart without modifying it. Requires valid sessionId. Returns cart items with product titles, quantities, unit prices, total amount and item count. If the cart is empty, returns status EMPTY. Use before checkout to confirm cart contents.")
+    public String getCart(String sessionId) {
+        try {
+            log.info("[Tool] getCart session={}", sessionId);
+            return cartService.getActiveCart(sessionId)
+                .map(cart -> helper.toJson(cartToMap(cart)))
+                .orElseGet(() -> {
+                    Map<String, Object> empty = new LinkedHashMap<>();
+                    empty.put("status", "EMPTY");
+                    empty.put("totalAmount", java.math.BigDecimal.ZERO);
+                    empty.put("items", List.of());
+                    empty.put("itemCount", 0);
+                    return helper.toJson(empty);
+                });
+        } catch (Exception e) {
+            log.error("[Tool] getCart error: {}", e.getMessage(), e);
+            return helper.error(e.getMessage());
+        }
+    }
+
     private Map<String, Object> cartToMap(Cart cart) {
         Map<String, Object> m = new LinkedHashMap<>();
         m.put("cartId", cart.getId().toString());

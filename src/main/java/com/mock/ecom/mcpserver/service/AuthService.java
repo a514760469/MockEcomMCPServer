@@ -56,6 +56,12 @@ public class AuthService {
         return validateSession(sessionId).getCustomer();
     }
 
+    /** 事务内解引用懒加载 Customer，返回可安全跨事务使用的手机号字符串 */
+    @Transactional(readOnly = true, noRollbackFor = Exception.class)
+    public String getPhoneFromSession(String sessionId) {
+        return validateSession(sessionId).getCustomer().getPhoneNumber();
+    }
+
     private String generateName(String phone) {
         String[] surnames = {"王","李","张","刘","陈","杨","赵","黄","周","吴"};
         String[] givenNames = {"伟","芳","娜","敏","静","磊","洋","勇","艳","杰"};

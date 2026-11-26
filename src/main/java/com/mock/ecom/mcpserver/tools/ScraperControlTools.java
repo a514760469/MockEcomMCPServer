@@ -150,7 +150,7 @@ public class ScraperControlTools {
             response.put("nextSteps", java.util.List.of(
                     "1. Copy " + filePath + " to src/main/resources/db/seed/products-seed.json",
                     "2. Rebuild the project: mvn clean package -DskipTests",
-                    "3. Commit and push: git add src/main/resources/db/seed/products-seed.json && git commit -m 'Add product seed data'",
+//                    "3. Commit and push: git add src/main/resources/db/seed/products-seed.json && git commit -m 'Add product seed data'",
                     "4. New environments will auto-load this data on startup"
             ));
             return helper.toJson(response);
